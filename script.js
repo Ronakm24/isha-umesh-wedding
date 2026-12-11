@@ -1,0 +1,4 @@
+const weddingDate = new Date('2027-01-03T12:00:00+05:30').getTime();
+function updateCountdown(){const now=Date.now();let distance=Math.max(0,weddingDate-now);const units={days:86400000,hours:3600000,minutes:60000,seconds:1000};for(const [id,size] of Object.entries(units)){const el=document.getElementById(id);if(el)el.textContent=String(Math.floor(distance/size)).padStart(2,'0');distance%=size;}}
+updateCountdown();setInterval(updateCountdown,1000);
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
